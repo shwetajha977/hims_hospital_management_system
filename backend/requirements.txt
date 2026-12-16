@@ -8,3 +8,4 @@ PyJWT>=2.8
 bcrypt>=4.1
 psycopg2-binary>=2.9
 tzdata
+psycopg2-binary
