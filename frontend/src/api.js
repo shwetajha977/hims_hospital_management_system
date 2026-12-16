@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-export const API_BASE = (import.meta.env.VITE_API_URL || "http://localhost:8000").replace(/\/$/, "") + "/api";
+export const API_BASE = (import.meta.env.VITE_API_URL || "https://hims-hospital-management-system.onrender.com").replace(/\/$/, "") + "/api";
 export const TOKEN_KEY = "hims_token";
 
 export class ApiError extends Error {
