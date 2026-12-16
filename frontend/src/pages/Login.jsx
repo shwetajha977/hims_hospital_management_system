@@ -2,11 +2,11 @@ import { useState } from "react";
 import { useAuth } from "../auth";
 
 const DEMO = [
-  ["Admin", "admin@hims-demo.com", "Admin@123"],
-  ["Reception", "reception@hims-demo.com", "Reception@123"],
-  ["Doctor", "doctor@hims-demo.com", "Doctor@123"],
-  ["Nurse", "nurse@hims-demo.com", "Nurse@123"],
-  ["Billing", "billing@hims-demo.com", "Billing@123"],
+  ["Admin", "shweta@gmail.com", "Shweta@123"],
+  ["Reception", "sharda@gmail.com", "Sharda@123"],
+  ["Doctor", "roshan@gmail.com", "Roshan@123"],
+  ["Nurse", "kajal@gmail.com", "Kajal@123"],
+  ["Billing", "shivam@gmail.com", "Shivam@123"],
 ];
 
 export default function Login() {

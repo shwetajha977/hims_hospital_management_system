@@ -21,9 +21,9 @@ def client():
 
 
 def login(client, role):
-    creds = {"admin": ("admin@hims-demo.com", "Admin@123"), "reception": ("reception@hims-demo.com", "Reception@123"),
-             "doctor": ("doctor@hims-demo.com", "Doctor@123"), "nurse": ("nurse@hims-demo.com", "Nurse@123"),
-             "billing": ("billing@hims-demo.com", "Billing@123")}[role]
+    creds = {"admin": ("shweta@gmail.com", "Shweta@123"), "reception": ("sharda@gmail.com", "Sharda@123"),
+            "doctor": ("roshan@gmail.com", "Roshan@123"), "nurse": ("kajal@gmail.com", "Kajal@123"),
+            "billing": ("shivam@gmail.com", "Shivam@123")}[role]
     r = client.post("/api/auth/login", json={"email": creds[0], "password": creds[1]})
     assert r.status_code == 200, r.text
     return {"Authorization": f"Bearer {r.json()['access_token']}"}
