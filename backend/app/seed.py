@@ -6,11 +6,11 @@ from .models import Bed, Doctor, Patient, Rate, User
 from .security import hash_password
 
 DEMO_USERS = [
-    ("Shweta Jha", "shweta@gmail.com", "Shweta@123", "admin"),
-    ("Sharda Jha", "sharda@gmail.com", "Sharda@123", "reception"),
-    ("Dr. Roshan Mishra", "roshan@gmail.com", "Roshan@123", "doctor"),
-    ("Kajal Mishra", "kajal@gmail.com", "Kajal@123", "nurse"),
-    ("Shivam Jha", "shivam@gmail.com", "Shivam@123", "billing"),
+    ("Shweta Jha", "admin@hims-demo.com", "Admin@123", "admin"),
+    ("Sharda Jha", "reception@hims-demo.com", "Reception@123", "reception"),
+    ("Dr. Roshan Mishra", "doctor@hims-demo.com", "Doctor@123", "doctor"),
+    ("Kajal Jha", "nurse@hims-demo.com", "Nurse@123", "nurse"),
+    ("Shivam Jha", "billing@hims-demo.com", "Billing@123", "billing"),
 ]
 
 DOCTORS = [  # name, department, speciality, days, start, end, fee
