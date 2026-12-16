@@ -3,14 +3,11 @@
 A responsive full-stack web app that follows one patient through the whole hospital journey:
 **register → book appointment → consultation → admit → allocate bed → bill → discharge → bed released.**
 
-Built for the CodeShape 48-hour technical assignment. All data is **demo data only**.
-
 | | |
 |---|---|
 | Live app | `<FRONTEND_URL>` |
 | API / Swagger docs | `<BACKEND_URL>/docs` |
 | Repository | `<GITHUB_URL>` |
-| Walkthrough | `<VIDEO_OR_SCREENSHOTS_URL>` |
 
 ## Stack
 
