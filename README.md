@@ -5,9 +5,9 @@ A responsive full-stack web app that follows one patient through the whole hospi
 
 | | |
 |---|---|
-| Live app | `<FRONTEND_URL>` |
-| API / Swagger docs | `<BACKEND_URL>/docs` |
-| Repository | `<GITHUB_URL>` |
+| Live app | `https://himshospitalmanagementsystemapp.vercel.app/` |
+| API / Swagger docs | `https://hims-hospital-management-system.onrender.com/docs` |
+| Repository | `https://github.com/shwetajha977/hims_hospital_management_system` |
 
 ## Stack
 
@@ -63,11 +63,11 @@ Run the automated end-to-end test of the 8-step workflow: `cd backend && pytest 
 
 | Role | Email | Password |
 |---|---|---|
-| Admin | admin@hims-demo.com | Admin@123 |
-| Reception | reception@hims-demo.com | Reception@123 |
-| Doctor | doctor@hims-demo.com | Doctor@123 |
-| Nurse | nurse@hims-demo.com | Nurse@123 |
-| Billing | billing@hims-demo.com | Billing@123 |
+| Admin | shweta@gmail.com | Shweta@123 |
+| Reception | sharda@gmail.com | Sharda@123 |
+| Doctor | roshan@gmail.com | Roshan@123 |
+| Nurse | kajal@gmail.com | Kajal@123 |
+| Billing | shivam@gmail.com | Shivam@123 |
 
 Role permissions: Reception registers patients, books appointments, admits, bills. Doctor runs consultations and discharges. Nurse admits and manages bed status. Billing handles bills and payments. Admin can do everything, including overrides, doctors, beds, users and the audit log.
 
@@ -123,7 +123,7 @@ Integrity rules enforced in the database, not only in code: unique UHID, unique 
 
 ## Deployment
 
-1. **Database** — create a free PostgreSQL on [Neon](https://neon.tech) (or Supabase); copy the connection string.
+1. **Database** — create a PostgreSQL database on Render by selecting `New → PostgreSQL`. Once created, copy the Internal Database URL and add it as the `DATABASE_URL` environment variable in your Render FastAPI backend.
 2. **Backend (Render)** — New Web Service from the GitHub repo → root directory `backend` → build `pip install -r requirements.txt` → start `uvicorn app.main:app --host 0.0.0.0 --port $PORT`. Set `DATABASE_URL`, `SECRET_KEY` (long random), `CORS_ORIGINS` (your frontend URL), `SEED_DEMO=true`. (`render.yaml` is included as a blueprint.) A Dockerfile is also provided.
 3. **Frontend (Vercel)** — Import the repo → root directory `frontend` → framework *Vite* → env `VITE_API_URL=https://<your-api>.onrender.com`. `vercel.json` makes page refreshes work.
 4. Set `CORS_ORIGINS` on the backend to the final Vercel URL and redeploy. Open `<BACKEND_URL>/health` once to wake a free-tier instance before demoing.
