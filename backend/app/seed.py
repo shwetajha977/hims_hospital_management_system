@@ -6,15 +6,15 @@ from .models import Bed, Doctor, Patient, Rate, User
 from .security import hash_password
 
 DEMO_USERS = [
-    ("Asha Admin", "admin@hims-demo.com", "Admin@123", "admin"),
-    ("Rita Reception", "reception@hims-demo.com", "Reception@123", "reception"),
-    ("Dr. Arjun Mehta", "doctor@hims-demo.com", "Doctor@123", "doctor"),
-    ("Nisha Nurse", "nurse@hims-demo.com", "Nurse@123", "nurse"),
-    ("Bhavin Billing", "billing@hims-demo.com", "Billing@123", "billing"),
+    ("Shweta Jha", "shweta@gmail.com", "Shweta@123", "admin"),
+    ("Sharda Jha", "sharda@gmail.com", "Sharda@123", "reception"),
+    ("Dr. Roshan Mishra", "roshan@gmail.com", "Roshan@123", "doctor"),
+    ("Kajal Mishra", "kajal@gmail.com", "Kajal@123", "nurse"),
+    ("Shivam Jha", "shivam@gmail.com", "Shivam@123", "billing"),
 ]
 
 DOCTORS = [  # name, department, speciality, days, start, end, fee
-    ("Dr. Arjun Mehta", "General Medicine", "Internal Medicine", "Mon,Tue,Wed,Thu,Fri", "09:00", "17:00", 500),
+    ("Dr. Roshan Mishra", "General Medicine", "Internal Medicine", "Mon,Tue,Wed,Thu,Fri", "09:00", "17:00", 500),
     ("Dr. Sneha Kulkarni", "Cardiology", "Interventional Cardiology", "Mon,Wed,Fri", "10:00", "16:00", 900),
     ("Dr. Rahul Deshpande", "Orthopaedics", "Joint Replacement", "Tue,Thu,Sat", "09:30", "15:30", 800),
     ("Dr. Priya Nair", "Paediatrics", "Child Health", "Mon,Tue,Wed,Thu,Fri,Sat", "09:00", "14:00", 600),
