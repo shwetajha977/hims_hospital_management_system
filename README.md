@@ -36,13 +36,11 @@ A responsive full-stack web app that follows one patient through the whole hospi
 cd backend
 python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements-dev.txt
-cp .env.example .env                                    # optional; defaults work locally
 uvicorn app.main:app --reload                           # http://localhost:8000/docs
 # Tables are created and demo data is seeded automatically on first start.
 
 # 2. Frontend (new terminal)
 cd frontend
-cp .env.example .env                                    # VITE_API_URL=http://localhost:8000
 npm install
 npm run dev                                             # http://localhost:5173
 ```
