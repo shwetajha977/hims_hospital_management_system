@@ -43,29 +43,89 @@ PATIENTS = [  # demo people only
 def seed():
     db = SessionLocal()
     try:
-        if db.scalar(select(func.count(User.id))):
-            return
         users = {}
+
         for name, email, pwd, role in DEMO_USERS:
-            u = User(name=name, email=email, password_hash=hash_password(pwd), role=role)
+            email = email.lower()
+
+            existing_user = db.scalar(
+                select(User).where(User.email == email)
+            )
+
+            if existing_user:
+                users[role] = existing_user
+                continue
+
+            u = User(
+                name=name,
+                email=email,
+                password_hash=hash_password(pwd),
+                role=role
+            )
+
             db.add(u)
-            users[role] = u
-        db.flush()
-        for i, (n, dep, spec, days, s, e, fee) in enumerate(DOCTORS):
-            db.add(Doctor(name=n, department=dep, speciality=spec, available_days=days, start_time=s, end_time=e,
-                          consultation_fee=fee, user_id=users["doctor"].id if i == 0 else None))
-        for ward, typ, rate, count, pre in WARDS:
-            for i in range(1, count + 1):
-                db.add(Bed(ward_name=ward, bed_number=f"{pre}-{i:02d}", bed_type=typ, daily_rate=rate, status="Available"))
-        for c, n, p in RATES:
-            db.add(Rate(category=c, name=n, price=p))
-        db.flush()
-        for n, dob, age, g, ph, addr, en, ep in PATIENTS:
-            p = Patient(name=n, dob=dob, age=age, gender=g, phone=ph, address=addr, emergency_name=en,
-                        emergency_phone=ep, uhid="TMP")
-            db.add(p)
             db.flush()
-            p.uhid = f"UHID2026{p.id:05d}"
+            users[role] = u
+
+        # Seed doctors only if missing
+        for i, (n, dep, spec, days, s, e, fee) in enumerate(DOCTORS):
+            existing_doctor = db.scalar(
+                select(Doctor).where(Doctor.name == n)
+            )
+
+            if not existing_doctor:
+                db.add(
+                    Doctor(
+                        name=n,
+                        department=dep,
+                        speciality=spec,
+                        available_days=days,
+                        start_time=s,
+                        end_time=e,
+                        consultation_fee=fee,
+                        user_id=users["doctor"].id if i == 0 else None
+                    )
+                )
+
+        if not db.scalar(select(func.count(Bed.id))):
+            for ward, typ, rate, count, pre in WARDS:
+                for i in range(1, count + 1):
+                    db.add(
+                        Bed(
+                            ward_name=ward,
+                            bed_number=f"{pre}-{i:02d}",
+                            bed_type=typ,
+                            daily_rate=rate,
+                            status="Available"
+                        )
+                    )
+
+        if not db.scalar(select(func.count(Rate.id))):
+            for c, n, p in RATES:
+                db.add(Rate(category=c, name=n, price=p))
+
+        if not db.scalar(select(func.count(Patient.id))):
+            for n, dob, age, g, ph, addr, en, ep in PATIENTS:
+                p = Patient(
+                    name=n,
+                    dob=dob,
+                    age=age,
+                    gender=g,
+                    phone=ph,
+                    address=addr,
+                    emergency_name=en,
+                    emergency_phone=ep,
+                    uhid="TMP"
+                )
+                db.add(p)
+                db.flush()
+                p.uhid = f"UHID2026{p.id:05d}"
+
         db.commit()
+
+    except Exception:
+        db.rollback()
+        raise
+
     finally:
         db.close()
